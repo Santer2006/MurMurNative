@@ -1,0 +1,80 @@
+{
+  "" : {
+    "const-values" : "/Users/alexandrgangik/Desktop/MurMurNativeClean/build/MurMurNative.build/Release-iphoneos/MurMurNative.build/Objects-normal/arm64/MurMurNative-master.swiftconstvalues",
+    "dependencies" : "/Users/alexandrgangik/Desktop/MurMurNativeClean/build/MurMurNative.build/Release-iphoneos/MurMurNative.build/Objects-normal/arm64/MurMurNative-master.d",
+    "diagnostics" : "/Users/alexandrgangik/Desktop/MurMurNativeClean/build/MurMurNative.build/Release-iphoneos/MurMurNative.build/Objects-normal/arm64/MurMurNative-master.dia",
+    "emit-module-dependencies" : "/Users/alexandrgangik/Desktop/MurMurNativeClean/build/MurMurNative.build/Release-iphoneos/MurMurNative.build/Objects-normal/arm64/MurMurNative-master-emit-module.d",
+    "emit-module-diagnostics" : "/Users/alexandrgangik/Desktop/MurMurNativeClean/build/MurMurNative.build/Release-iphoneos/MurMurNative.build/Objects-normal/arm64/MurMurNative-master-emit-module.dia",
+    "swift-dependencies" : "/Users/alexandrgangik/Desktop/MurMurNativeClean/build/MurMurNative.build/Release-iphoneos/MurMurNative.build/Objects-normal/arm64/MurMurNative-master.swiftdeps"
+  },
+  "/Users/alexandrgangik/Desktop/MurMurNativeClean/App.swift" : {
+    "index-unit-output-path" : "/MurMurNative.build/Release-iphoneos/MurMurNative.build/Objects-normal/arm64/App.o",
+    "llvm-bc" : "/Users/alexandrgangik/Desktop/MurMurNativeClean/build/MurMurNative.build/Release-iphoneos/MurMurNative.build/Objects-normal/arm64/App.bc",
+    "object" : "/Users/alexandrgangik/Desktop/MurMurNativeClean/build/MurMurNative.build/Release-iphoneos/MurMurNative.build/Objects-normal/arm64/App.o"
+  },
+  "/Users/alexandrgangik/Desktop/MurMurNativeClean/CallHistoryStore.swift" : {
+    "index-unit-output-path" : "/MurMurNative.build/Release-iphoneos/MurMurNative.build/Objects-normal/arm64/CallHistoryStore.o",
+    "llvm-bc" : "/Users/alexandrgangik/Desktop/MurMurNativeClean/build/MurMurNative.build/Release-iphoneos/MurMurNative.build/Objects-normal/arm64/CallHistoryStore.bc",
+    "object" : "/Users/alexandrgangik/Desktop/MurMurNativeClean/build/MurMurNative.build/Release-iphoneos/MurMurNative.build/Objects-normal/arm64/CallHistoryStore.o"
+  },
+  "/Users/alexandrgangik/Desktop/MurMurNativeClean/CallScreen.swift" : {
+    "index-unit-output-path" : "/MurMurNative.build/Release-iphoneos/MurMurNative.build/Objects-normal/arm64/CallScreen.o",
+    "llvm-bc" : "/Users/alexandrgangik/Desktop/MurMurNativeClean/build/MurMurNative.build/Release-iphoneos/MurMurNative.build/Objects-normal/arm64/CallScreen.bc",
+    "object" : "/Users/alexandrgangik/Desktop/MurMurNativeClean/build/MurMurNative.build/Release-iphoneos/MurMurNative.build/Objects-normal/arm64/CallScreen.o"
+  },
+  "/Users/alexandrgangik/Desktop/MurMurNativeClean/CallView.swift" : {
+    "index-unit-output-path" : "/MurMurNative.build/Release-iphoneos/MurMurNative.build/Objects-normal/arm64/CallView.o",
+    "llvm-bc" : "/Users/alexandrgangik/Desktop/MurMurNativeClean/build/MurMurNative.build/Release-iphoneos/MurMurNative.build/Objects-normal/arm64/CallView.bc",
+    "object" : "/Users/alexandrgangik/Desktop/MurMurNativeClean/build/MurMurNative.build/Release-iphoneos/MurMurNative.build/Objects-normal/arm64/CallView.o"
+  },
+  "/Users/alexandrgangik/Desktop/MurMurNativeClean/ChatView.swift" : {
+    "index-unit-output-path" : "/MurMurNative.build/Release-iphoneos/MurMurNative.build/Objects-normal/arm64/ChatView.o",
+    "llvm-bc" : "/Users/alexandrgangik/Desktop/MurMurNativeClean/build/MurMurNative.build/Release-iphoneos/MurMurNative.build/Objects-normal/arm64/ChatView.bc",
+    "object" : "/Users/alexandrgangik/Desktop/MurMurNativeClean/build/MurMurNative.build/Release-iphoneos/MurMurNative.build/Objects-normal/arm64/ChatView.o"
+  },
+  "/Users/alexandrgangik/Desktop/MurMurNativeClean/ContactsView.swift" : {
+    "index-unit-output-path" : "/MurMurNative.build/Release-iphoneos/MurMurNative.build/Objects-normal/arm64/ContactsView.o",
+    "llvm-bc" : "/Users/alexandrgangik/Desktop/MurMurNativeClean/build/MurMurNative.build/Release-iphoneos/MurMurNative.build/Objects-normal/arm64/ContactsView.bc",
+    "object" : "/Users/alexandrgangik/Desktop/MurMurNativeClean/build/MurMurNative.build/Release-iphoneos/MurMurNative.build/Objects-normal/arm64/ContactsView.o"
+  },
+  "/Users/alexandrgangik/Desktop/MurMurNativeClean/ContentView.swift" : {
+    "index-unit-output-path" : "/MurMurNative.build/Release-iphoneos/MurMurNative.build/Objects-normal/arm64/ContentView.o",
+    "llvm-bc" : "/Users/alexandrgangik/Desktop/MurMurNativeClean/build/MurMurNative.build/Release-iphoneos/MurMurNative.build/Objects-normal/arm64/ContentView.bc",
+    "object" : "/Users/alexandrgangik/Desktop/MurMurNativeClean/build/MurMurNative.build/Release-iphoneos/MurMurNative.build/Objects-normal/arm64/ContentView.o"
+  },
+  "/Users/alexandrgangik/Desktop/MurMurNativeClean/DialerView.swift" : {
+    "index-unit-output-path" : "/MurMurNative.build/Release-iphoneos/MurMurNative.build/Objects-normal/arm64/DialerView.o",
+    "llvm-bc" : "/Users/alexandrgangik/Desktop/MurMurNativeClean/build/MurMurNative.build/Release-iphoneos/MurMurNative.build/Objects-normal/arm64/DialerView.bc",
+    "object" : "/Users/alexandrgangik/Desktop/MurMurNativeClean/build/MurMurNative.build/Release-iphoneos/MurMurNative.build/Objects-normal/arm64/DialerView.o"
+  },
+  "/Users/alexandrgangik/Desktop/MurMurNativeClean/MainMenuView.swift" : {
+    "index-unit-output-path" : "/MurMurNative.build/Release-iphoneos/MurMurNative.build/Objects-normal/arm64/MainMenuView.o",
+    "llvm-bc" : "/Users/alexandrgangik/Desktop/MurMurNativeClean/build/MurMurNative.build/Release-iphoneos/MurMurNative.build/Objects-normal/arm64/MainMenuView.bc",
+    "object" : "/Users/alexandrgangik/Desktop/MurMurNativeClean/build/MurMurNative.build/Release-iphoneos/MurMurNative.build/Objects-normal/arm64/MainMenuView.o"
+  },
+  "/Users/alexandrgangik/Desktop/MurMurNativeClean/MessagesView.swift" : {
+    "index-unit-output-path" : "/MurMurNative.build/Release-iphoneos/MurMurNative.build/Objects-normal/arm64/MessagesView.o",
+    "llvm-bc" : "/Users/alexandrgangik/Desktop/MurMurNativeClean/build/MurMurNative.build/Release-iphoneos/MurMurNative.build/Objects-normal/arm64/MessagesView.bc",
+    "object" : "/Users/alexandrgangik/Desktop/MurMurNativeClean/build/MurMurNative.build/Release-iphoneos/MurMurNative.build/Objects-normal/arm64/MessagesView.o"
+  },
+  "/Users/alexandrgangik/Desktop/MurMurNativeClean/RecentsView.swift" : {
+    "index-unit-output-path" : "/MurMurNative.build/Release-iphoneos/MurMurNative.build/Objects-normal/arm64/RecentsView.o",
+    "llvm-bc" : "/Users/alexandrgangik/Desktop/MurMurNativeClean/build/MurMurNative.build/Release-iphoneos/MurMurNative.build/Objects-normal/arm64/RecentsView.bc",
+    "object" : "/Users/alexandrgangik/Desktop/MurMurNativeClean/build/MurMurNative.build/Release-iphoneos/MurMurNative.build/Objects-normal/arm64/RecentsView.o"
+  },
+  "/Users/alexandrgangik/Desktop/MurMurNativeClean/SipSettingsView.swift" : {
+    "index-unit-output-path" : "/MurMurNative.build/Release-iphoneos/MurMurNative.build/Objects-normal/arm64/SipSettingsView.o",
+    "llvm-bc" : "/Users/alexandrgangik/Desktop/MurMurNativeClean/build/MurMurNative.build/Release-iphoneos/MurMurNative.build/Objects-normal/arm64/SipSettingsView.bc",
+    "object" : "/Users/alexandrgangik/Desktop/MurMurNativeClean/build/MurMurNative.build/Release-iphoneos/MurMurNative.build/Objects-normal/arm64/SipSettingsView.o"
+  },
+  "/Users/alexandrgangik/Desktop/MurMurNativeClean/StatusIndicatorView.swift" : {
+    "index-unit-output-path" : "/MurMurNative.build/Release-iphoneos/MurMurNative.build/Objects-normal/arm64/StatusIndicatorView.o",
+    "llvm-bc" : "/Users/alexandrgangik/Desktop/MurMurNativeClean/build/MurMurNative.build/Release-iphoneos/MurMurNative.build/Objects-normal/arm64/StatusIndicatorView.bc",
+    "object" : "/Users/alexandrgangik/Desktop/MurMurNativeClean/build/MurMurNative.build/Release-iphoneos/MurMurNative.build/Objects-normal/arm64/StatusIndicatorView.o"
+  },
+  "/Users/alexandrgangik/Desktop/MurMurNativeClean/build/MurMurNative.build/Release-iphoneos/MurMurNative.build/DerivedSources/GeneratedAssetSymbols.swift" : {
+    "index-unit-output-path" : "/MurMurNative.build/Release-iphoneos/MurMurNative.build/Objects-normal/arm64/GeneratedAssetSymbols.o",
+    "llvm-bc" : "/Users/alexandrgangik/Desktop/MurMurNativeClean/build/MurMurNative.build/Release-iphoneos/MurMurNative.build/Objects-normal/arm64/GeneratedAssetSymbols.bc",
+    "object" : "/Users/alexandrgangik/Desktop/MurMurNativeClean/build/MurMurNative.build/Release-iphoneos/MurMurNative.build/Objects-normal/arm64/GeneratedAssetSymbols.o"
+  }
+}
