@@ -2,11 +2,10 @@ import SwiftUI
 
 struct RecentsView: View {
     @ObservedObject private var store = CallHistoryStore.shared
-    @Environment(\.openURL) private var openURL
 
     var body: some View {
         ZStack {
-            // Фон
+            // фон
             LinearGradient(
                 gradient: Gradient(colors: [Color.purple, Color.black]),
                 startPoint: .topLeading,
@@ -14,80 +13,81 @@ struct RecentsView: View {
             )
             .ignoresSafeArea()
 
-            // Список
-            List {
-                if store.calls.isEmpty {
-                    // Пустое состояние
-                    VStack(spacing: 8) {
-                        Image(systemName: "clock.arrow.circlepath")
-                            .font(.system(size: 36, weight: .semibold))
-                            .foregroundColor(.white.opacity(0.7))
-                        Text("История пуста")
-                            .foregroundColor(.white.opacity(0.9))
-                        Text("Здесь появятся ваши звонки")
-                            .font(.footnote)
-                            .foregroundColor(.white.opacity(0.6))
-                    }
-                    .frame(maxWidth: .infinity, alignment: .center)
-                    .listRowBackground(Color.clear)
-                    .listRowSeparator(.hidden)
-                } else {
-                    ForEach(store.calls) { call in
-                        HStack {
-                            // Иконка типа
-                            icon(for: call.type)
-                                .frame(width: 22)
-
-                            VStack(alignment: .leading, spacing: 4) {
-                                Text(call.contact)
-                                    .font(.headline)
-                                    .foregroundColor(.white)
-
-                                HStack(spacing: 8) {
-                                    Text(typeText(call.type))
-                                    Text("•")
-                                    Text(dateText(call.date))
-                                }
-                                .font(.subheadline)
-                                .foregroundColor(.white.opacity(0.65))
-                                .lineLimit(1)
-                            }
-
-                            Spacer()
-
-                            // Длительность
-                            if call.duration > 0 {
-                                Text(durationText(call.duration))
-                                    .font(.caption)
-                                    .foregroundColor(.white.opacity(0.7))
-                            }
+            // ⬇️ ВАЖНО: список + подсказка внизу, всё в одном VStack
+            VStack(spacing: 0) {
+                List {
+                    if store.calls.isEmpty {
+                        // пустое состояние
+                        VStack(spacing: 8) {
+                            Image(systemName: "clock.arrow.circlepath")
+                                .font(.system(size: 36, weight: .semibold))
+                                .foregroundColor(.white.opacity(0.7))
+                            Text("История пуста")
+                                .foregroundColor(.white.opacity(0.9))
+                            Text("Здесь появятся ваши звонки")
+                                .font(.footnote)
+                                .foregroundColor(.white.opacity(0.6))
                         }
-                        .padding(.vertical, 6)
+                        .frame(maxWidth: .infinity, alignment: .center)
                         .listRowBackground(Color.clear)
-                        .contentShape(Rectangle()) // тап по всей строке
-                        .onTapGesture {
-                            startCall(call.contact)  // ← ТАП = инициировать вызов
-                        }
-                        .swipeActions(edge: .trailing, allowsFullSwipe: true) {
-                            Button(role: .destructive) {
-                                store.delete(call)
-                            } label: {
-                                Text("Удалить")
+                        .listRowSeparator(.hidden)
+                    } else {
+                        ForEach(store.calls) { call in
+                            HStack {
+                                icon(for: call.type).frame(width: 22)
+
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text(call.contact)
+                                        .font(.headline)
+                                        .foregroundColor(.white)
+
+                                    HStack(spacing: 8) {
+                                        Text(typeText(call.type))
+                                        Text("•")
+                                        Text(dateText(call.date))
+                                    }
+                                    .font(.subheadline)
+                                    .foregroundColor(.white.opacity(0.65))
+                                    .lineLimit(1)
+                                }
+
+                                Spacer()
+
+                                if call.duration > 0 {
+                                    Text(durationText(call.duration))
+                                        .font(.caption)
+                                        .foregroundColor(.white.opacity(0.7))
+                                }
+                            }
+                            .padding(.vertical, 6)
+                            .listRowBackground(Color.clear)
+                            .contentShape(Rectangle())                 // тап по всей строке
+                            .onTapGesture { startCall(call.contact) }  // тап → звонок
+                            .swipeActions(edge: .trailing, allowsFullSwipe: true) {
+                                Button(role: .destructive) { store.delete(call) } label: { Text("Удалить") }
                             }
                         }
-                    }
-                    .onDelete { indexSet in
-                        indexSet.forEach { idx in
-                            let call = store.calls[idx]
-                            store.delete(call)
+                        // поддержка onDelete (режим редактирования)
+                        .onDelete { indexSet in
+                            indexSet.forEach { idx in
+                                let call = store.calls[idx]
+                                store.delete(call)
+                            }
                         }
                     }
                 }
+                .scrollContentBackground(.hidden)
+                .listStyle(.insetGrouped)
+                .listRowSeparator(.visible)
+                .listRowSeparatorTint(.white.opacity(0.15))
+
+                // 🔽 Подсказка снизу — мелко и ненавязчиво
+                Text("Смахните влево по записи, чтобы удалить")
+                    .font(.caption2)
+                    .foregroundColor(.white.opacity(0.6))
+                    .padding(.vertical, 6)
+                    .padding(.bottom, 2)
             }
-            .scrollContentBackground(.hidden)
-            .listStyle(.insetGrouped)
-            .listRowSeparator(.visible)
-            .listRowSeparatorTint(.white.opacity(0.15))
         }
         .toolbar {
             ToolbarItem(placement: .principal) {
@@ -105,21 +105,6 @@ struct RecentsView: View {
     }
 
     // MARK: - Helpers
-
-    private func startCall(_ contact: String) {
-        // нормализуем номер до цифр и +
-        let digits = contact.filter { "+0123456789".contains($0) }
-
-        // Отправляем событие внутри приложения (для SIP DialerView)
-        NotificationCenter.default.post(
-            name: .startCallRequested,
-            object: nil,
-            userInfo: ["number": digits]
-        )
-
-        // Если захочешь быстрый системный вызов вместо SIP, раскомментируй:
-        // if let url = URL(string: "tel://\(digits)") { openURL(url) }
-    }
 
     private func typeText(_ type: RecentCall.CallType) -> String {
         switch type {
@@ -157,9 +142,17 @@ struct RecentsView: View {
         let r = s % 60
         return String(format: "%d:%02d", m, r)
     }
+
+    private func startCall(_ contact: String) {
+        let digits = contact.filter { "+0123456789".contains($0) }
+        NotificationCenter.default.post(
+            name: .startCallRequested,
+            object: nil,
+            userInfo: ["number": digits]
+        )
+    }
 }
 
-// MARK: - Notification name
 extension Notification.Name {
     static let startCallRequested = Notification.Name("StartCallRequested")
 }
