@@ -12,7 +12,6 @@ struct MainMenuView: View {
                     .toolbar {
                         // 🔵 Индикатор слева
                         ToolbarItemGroup(placement: .navigationBarLeading) {
-                            StatusIndicatorView(
                                 isRegistered: true,
                                 missedCalls: 2,
                                 newMessages: 1
@@ -44,7 +43,6 @@ struct MainMenuView: View {
                     .navigationBarTitle("История", displayMode: .inline)
                     .toolbar {
                         ToolbarItemGroup(placement: .navigationBarLeading) {
-                            StatusIndicatorView(isRegistered: true)
                         }
                     }
             }
@@ -58,7 +56,6 @@ struct MainMenuView: View {
                     .navigationBarTitle("Сообщения", displayMode: .inline)
                     .toolbar {
                         ToolbarItemGroup(placement: .navigationBarLeading) {
-                            StatusIndicatorView(isRegistered: true, newMessages: 3)
                         }
                     }
             }
@@ -72,7 +69,6 @@ struct MainMenuView: View {
                     .navigationBarTitle("Контакты", displayMode: .inline)
                     .toolbar {
                         ToolbarItemGroup(placement: .navigationBarLeading) {
-                            StatusIndicatorView(isRegistered: true)
                         }
                     }
             }

@@ -1,165 +1,111 @@
 import SwiftUI
 
-struct RecentsView: View {
-    @ObservedObject private var store = CallHistoryStore.shared
-    @Environment(\.openURL) private var openURL
+struct RecentItem: Identifiable, Equatable {
+    let id = UUID()
+    let number: String
+    let subtitle: String
+    let kind: Kind
 
-    var body: some View {
-        ZStack {
-            // Фон
-            LinearGradient(
-                gradient: Gradient(colors: [Color.purple, Color.black]),
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
-            .ignoresSafeArea()
-
-            // Список
-            List {
-                if store.calls.isEmpty {
-                    // Пустое состояние
-                    VStack(spacing: 8) {
-                        Image(systemName: "clock.arrow.circlepath")
-                            .font(.system(size: 36, weight: .semibold))
-                            .foregroundColor(.white.opacity(0.7))
-                        Text("История пуста")
-                            .foregroundColor(.white.opacity(0.9))
-                        Text("Здесь появятся ваши звонки")
-                            .font(.footnote)
-                            .foregroundColor(.white.opacity(0.6))
-                    }
-                    .frame(maxWidth: .infinity, alignment: .center)
-                    .listRowBackground(Color.clear)
-                    .listRowSeparator(.hidden)
-                } else {
-                    ForEach(store.calls) { call in
-                        HStack {
-                            // Иконка типа
-                            icon(for: call.type)
-                                .frame(width: 22)
-
-                            VStack(alignment: .leading, spacing: 4) {
-                                Text(call.contact)
-                                    .font(.headline)
-                                    .foregroundColor(.white)
-
-                                HStack(spacing: 8) {
-                                    Text(typeText(call.type))
-                                    Text("•")
-                                    Text(dateText(call.date))
-                                }
-                                .font(.subheadline)
-                                .foregroundColor(.white.opacity(0.65))
-                                .lineLimit(1)
-                            }
-
-                            Spacer()
-
-                            // Длительность
-                            if call.duration > 0 {
-                                Text(durationText(call.duration))
-                                    .font(.caption)
-                                    .foregroundColor(.white.opacity(0.7))
-                            }
-                        }
-                        .padding(.vertical, 6)
-                        .listRowBackground(Color.clear)
-                        .contentShape(Rectangle()) // тап по всей строке
-                        .onTapGesture {
-                            startCall(call.contact)  // ← ТАП = инициировать вызов
-                        }
-                        .swipeActions(edge: .trailing, allowsFullSwipe: true) {
-                            Button(role: .destructive) {
-                                store.delete(call)
-                            } label: {
-                                Text("Удалить")
-                            }
-                        }
-                    }
-                    .onDelete { indexSet in
-                        indexSet.forEach { idx in
-                            let call = store.calls[idx]
-                            store.delete(call)
-                        }
-                    }
-                }
-            }
-            .scrollContentBackground(.hidden)
-            .listStyle(.insetGrouped)
-            .listRowSeparator(.visible)
-            .listRowSeparatorTint(.white.opacity(0.15))
-        }
-        .toolbar {
-            ToolbarItem(placement: .principal) {
-                Text("История")
-                    .font(.headline)
-                    .foregroundColor(.white)
-            }
-            ToolbarItem(placement: .navigationBarTrailing) {
-                if !store.calls.isEmpty {
-                    Button("Очистить") { store.clear() }
-                        .foregroundColor(.white)
-                }
-            }
-        }
-    }
-
-    // MARK: - Helpers
-
-    private func startCall(_ contact: String) {
-        // нормализуем номер до цифр и +
-        let digits = contact.filter { "+0123456789".contains($0) }
-
-        // Отправляем событие внутри приложения (для SIP DialerView)
-        NotificationCenter.default.post(
-            name: .startCallRequested,
-            object: nil,
-            userInfo: ["number": digits]
-        )
-
-        // Если захочешь быстрый системный вызов вместо SIP, раскомментируй:
-        // if let url = URL(string: "tel://\(digits)") { openURL(url) }
-    }
-
-    private func typeText(_ type: RecentCall.CallType) -> String {
-        switch type {
-        case .outgoing: return "Исходящий"
-        case .incoming: return "Входящий"
-        case .missed:   return "Пропущенный"
-        }
-    }
-
-    private func icon(for type: RecentCall.CallType) -> some View {
-        switch type {
-        case .outgoing:
-            return Image(systemName: "arrow.up.right")
-                .foregroundColor(.green)
-        case .incoming:
-            return Image(systemName: "arrow.down.left")
-                .foregroundColor(.blue)
-        case .missed:
-            return Image(systemName: "xmark.circle.fill")
-                .foregroundColor(.red)
-        }
-    }
-
-    private func dateText(_ date: Date) -> String {
-        let fmt = DateFormatter()
-        fmt.locale = Locale(identifier: "ru_RU")
-        fmt.dateStyle = .medium
-        fmt.timeStyle = .short
-        return fmt.string(from: date)
-    }
-
-    private func durationText(_ seconds: TimeInterval) -> String {
-        let s = Int(seconds)
-        let m = s / 60
-        let r = s % 60
-        return String(format: "%d:%02d", m, r)
+    enum Kind {
+        case outgoing, incoming, missed
     }
 }
 
-// MARK: - Notification name
-extension Notification.Name {
-    static let startCallRequested = Notification.Name("StartCallRequested")
+struct RecentsView: View {
+    @State private var items: [RecentItem] = [
+        .init(number: "+7 999 123-45-67", subtitle: "Исходящий • 15 сент. 2025, 20:55", kind: .outgoing),
+        .init(number: "+7 901 234-56-78", subtitle: "Входящий • 15 сент. 2025, 18:20", kind: .incoming),
+        .init(number: "+7 495 765-43-21", subtitle: "Пропущенный • 15 сент. 2025, 11:03", kind: .missed)
+    ]
+    
+    @State private var selectedNumber: String? = nil
+    @State private var showDialog = false   // состояние для диалога
+
+    var body: some View {
+        MurMurScreen(title: "История", showAddButton: false) {
+            List {
+                ForEach(items) { item in
+                    Button {
+                        // 👉 при тапе на строку сохраняем номер и показываем выбор
+                        selectedNumber = item.number
+                        showDialog = true
+                    } label: {
+                        HStack {
+                            Image(systemName: iconName(for: item.kind))
+                                .foregroundColor(color(for: item.kind))
+                                .font(.system(size: 16, weight: .semibold))
+
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(item.number)
+                                    .font(.headline)
+                                    .foregroundColor(.white)
+                                Text(item.subtitle)
+                                    .font(.subheadline)
+                                    .foregroundColor(.gray)
+                            }
+
+                            Spacer()
+                        }
+                    }
+                    .buttonStyle(.plain)
+                    .listRowBackground(Color.clear)
+                    // свайп для удаления
+                    .swipeActions(edge: .trailing, allowsFullSwipe: true) {
+                        Button(role: .destructive) {
+                            if let idx = items.firstIndex(of: item) {
+                                items.remove(at: idx)
+                            }
+                        } label: {
+                            Label("Удалить", systemImage: "trash")
+                        }
+                    }
+                }
+
+                // 👉 Текст внизу списка
+                Text("Смахни влево, чтобы удалить")
+                    .font(.caption)
+                    .foregroundColor(.gray)
+                    .frame(maxWidth: .infinity, alignment: .center)
+                    .listRowBackground(Color.clear)
+            }
+            .listStyle(.plain)
+            .background(Color.clear)
+        }
+        // 👇 Диалог выбора действия
+        .confirmationDialog("Выберите действие", isPresented: $showDialog, titleVisibility: .visible) {
+            if let number = selectedNumber {
+                Button("Позвонить 📞") {
+                    NotificationCenter.default.post(
+                        name: .startCallRequested,
+                        object: nil,
+                        userInfo: ["number": number]
+                    )
+                }
+                Button("Написать 💬") {
+                    NotificationCenter.default.post(
+                        name: .composeMessageRequested,
+                        object: nil,
+                        userInfo: ["number": number]
+                    )
+                }
+            }
+            Button("Отмена", role: .cancel) {}
+        }
+    }
+
+    private func iconName(for kind: RecentItem.Kind) -> String {
+        switch kind {
+        case .outgoing: return "arrow.up.right"
+        case .incoming: return "arrow.down.left"
+        case .missed:   return "xmark.circle"
+        }
+    }
+
+    private func color(for kind: RecentItem.Kind) -> Color {
+        switch kind {
+        case .outgoing: return .green
+        case .incoming: return .cyan
+        case .missed:   return .red
+        }
+    }
 }

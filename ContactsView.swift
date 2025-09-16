@@ -1,101 +1,98 @@
 import SwiftUI
 
-struct Contact: Identifiable {
-    let id = UUID()
-    let name: String
-    let phone: String
-}
-
 struct ContactsView: View {
-    @State private var contacts: [Contact] = [
-        Contact(name: "Александр", phone: "+7 999 123-45-67"),
-        Contact(name: "Мария", phone: "+7 901 234-56-78"),
-        Contact(name: "Иван", phone: "+7 495 765-43-21")
+    struct ContactItem: Identifiable, Equatable {
+        let id = UUID()
+        let name: String
+        let number: String
+    }
+
+    @State private var items: [ContactItem] = [
+        .init(name: "Александр", number: "+7 999 123-45-67"),
+        .init(name: "Мария",    number: "+7 901 234-56-78"),
+        .init(name: "Иван",     number: "+7 495 765-43-21")
     ]
 
+    @State private var selectedNumber: String? = nil
+    @State private var showDialog = false
+    @State private var showingAddContact = false   // для кнопки ➕
+
     var body: some View {
-        NavigationStack {
+        MurMurScreen(title: "Контакты", showAddButton: true, onAdd: {
+            showingAddContact = true
+        }) {
             List {
-                ForEach(contacts) { contact in
-                    HStack {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text(contact.name)
-                                .foregroundColor(.white)
-                                .font(.headline)
-                                .fontWeight(.semibold)
-
-                            Text(contact.phone)
-                                .foregroundColor(.white.opacity(0.85))
-                                .font(.subheadline)
+                ForEach(items) { item in
+                    Button {
+                        selectedNumber = item.number
+                        showDialog = true
+                    } label: {
+                        HStack {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(item.name)
+                                    .font(.headline)
+                                    .foregroundColor(.white)
+                                Text(item.number)
+                                    .font(.subheadline)
+                                    .foregroundColor(.gray)
+                            }
+                            Spacer()
                         }
-
-                        Spacer()
-
-                        // ✅ Рабочая зелёная кнопка звонка
-                        Button {
-                            call(contact)
-                        } label: {
-                            Image(systemName: "phone.fill")
-                                .foregroundColor(.white)
-                                .font(.system(size: 20, weight: .bold))
-                                .padding(14)
-                                .background(Color.green)
-                                .clipShape(Circle())
-                        }
-                        .buttonStyle(.plain)     // не даём системе «заглушить» тап
-                        .zIndex(1)               // поверх фона карточки
                     }
-                    .padding()
-                    .background(
-                        RoundedRectangle(cornerRadius: 16)
-                            .fill(Color.orange)
-                            .shadow(color: .black.opacity(0.25), radius: 6, x: 0, y: 3)
-                    )
-                    .contentShape(Rectangle())  // фон не перехватывает тап у кнопки
-                    .listRowSeparator(.hidden)
+                    .buttonStyle(.plain)
                     .listRowBackground(Color.clear)
-                    .swipeActions {
+                    .swipeActions(edge: .trailing, allowsFullSwipe: true) {
                         Button(role: .destructive) {
-                            delete(contact)
+                            if let idx = items.firstIndex(of: item) { items.remove(at: idx) }
                         } label: {
-                            Text("Удалить")
+                            Label("Удалить", systemImage: "trash")
                         }
                     }
                 }
+
+                Text("Смахни влево, чтобы удалить")
+                    .font(.caption)
+                    .foregroundColor(.gray)
+                    .frame(maxWidth: .infinity, alignment: .center)
+                    .listRowBackground(Color.clear)
             }
             .listStyle(.plain)
-            .scrollContentBackground(.hidden) // убираем белый фон списка
+            .scrollContentBackground(.hidden)
             .background(
                 LinearGradient(
-                    gradient: Gradient(colors: [
-                        Color(red: 0.90, green: 0.55, blue: 0.00),
-                        Color(red: 0.40, green: 0.20, blue: 0.00)
-                    ]),
-                    startPoint: .top,
-                    endPoint: .bottom
+                    colors: [
+                        Color(red: 18/255, green: 0/255,  blue: 70/255),
+                        Color(red: 36/255, green: 0/255,  blue: 100/255),
+                        Color(red: 60/255, green: 0/255,  blue: 120/255)
+                    ],
+                    startPoint: .topLeading,
+                    endPoint: .bottomTrailing
                 )
-                .ignoresSafeArea()
             )
-            .navigationTitle("")           // скрываем системное "Контакты"
-            .navigationBarHidden(true)     // убираем бар iOS
-            .toolbar {
-                ToolbarItem(placement: .principal) {
-                    Text("Контакты")
-                        .font(.headline)
-                        .foregroundColor(.white)
+        }
+        .confirmationDialog("Выберите действие", isPresented: $showDialog, titleVisibility: .visible) {
+            if let number = selectedNumber {
+                Button("Позвонить 📞") {
+                    NotificationCenter.default.post(
+                        name: .startCallRequested, object: nil,
+                        userInfo: ["number": number]
+                    )
+                }
+                Button("Написать 💬") {
+                    NotificationCenter.default.post(
+                        name: .composeMessageRequested, object: nil,
+                        userInfo: ["number": number]
+                    )
                 }
             }
-            .navigationBarTitleDisplayMode(.inline)
+            Button("Отмена", role: .cancel) {}
         }
-    }
-
-    // MARK: — Логика
-    private func call(_ contact: Contact) {
-        // сюда подключится ваш SIP/Call-код
-        print("📞 Звоним: \(contact.phone)")
-    }
-
-    private func delete(_ contact: Contact) {
-        contacts.removeAll { $0.id == contact.id }
+        // ⬇️ ПОДКЛЮЧАЕМ ИМЕННО НОВЫЙ ЭКРАН
+        .sheet(isPresented: $showingAddContact) {
+            NewContactView { name, number in
+                items.append(.init(name: name, number: number))
+                showingAddContact = false
+            }
+        }
     }
 }

@@ -67,10 +67,10 @@
     "llvm-bc" : "/Users/alexandrgangik/Desktop/MurMurNativeClean/build/MurMurNative.build/Release-iphoneos/MurMurNative.build/Objects-normal/arm64/SipSettingsView.bc",
     "object" : "/Users/alexandrgangik/Desktop/MurMurNativeClean/build/MurMurNative.build/Release-iphoneos/MurMurNative.build/Objects-normal/arm64/SipSettingsView.o"
   },
-  "/Users/alexandrgangik/Desktop/MurMurNativeClean/StatusIndicatorView.swift" : {
-    "index-unit-output-path" : "/MurMurNative.build/Release-iphoneos/MurMurNative.build/Objects-normal/arm64/StatusIndicatorView.o",
-    "llvm-bc" : "/Users/alexandrgangik/Desktop/MurMurNativeClean/build/MurMurNative.build/Release-iphoneos/MurMurNative.build/Objects-normal/arm64/StatusIndicatorView.bc",
-    "object" : "/Users/alexandrgangik/Desktop/MurMurNativeClean/build/MurMurNative.build/Release-iphoneos/MurMurNative.build/Objects-normal/arm64/StatusIndicatorView.o"
+  "/Users/alexandrgangik/Desktop/MurMurNativeClean/// // REMOVED // REMOVED StatusIndicatorView
+    "index-unit-output-path" : "/MurMurNative.build/Release-iphoneos/MurMurNative.build/Objects-normal/arm64/// // REMOVED // REMOVED StatusIndicatorView
+    "llvm-bc" : "/Users/alexandrgangik/Desktop/MurMurNativeClean/build/MurMurNative.build/Release-iphoneos/MurMurNative.build/Objects-normal/arm64/// // REMOVED // REMOVED StatusIndicatorView
+    "object" : "/Users/alexandrgangik/Desktop/MurMurNativeClean/build/MurMurNative.build/Release-iphoneos/MurMurNative.build/Objects-normal/arm64/// // REMOVED // REMOVED StatusIndicatorView
   },
   "/Users/alexandrgangik/Desktop/MurMurNativeClean/build/MurMurNative.build/Release-iphoneos/MurMurNative.build/DerivedSources/GeneratedAssetSymbols.swift" : {
     "index-unit-output-path" : "/MurMurNative.build/Release-iphoneos/MurMurNative.build/Objects-normal/arm64/GeneratedAssetSymbols.o",

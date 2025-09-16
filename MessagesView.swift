@@ -1,70 +1,90 @@
 import SwiftUI
 
+struct MessageItem: Identifiable, Equatable {
+    let id = UUID()
+    let number: String
+    let preview: String
+    let date: String
+}
+
 struct MessagesView: View {
-    @State private var chats = [
-        (id: UUID(), number: "+7 999 123-45-67", last: "Привет! Как дела?", unread: true),
-        (id: UUID(), number: "+7 901 234-56-78", last: "Звони позже, я занят.", unread: false),
-        (id: UUID(), number: "+7 495 765-43-21", last: "Ок, жду.", unread: true)
+    @State private var items: [MessageItem] = [
+        .init(number: "+7 999 123-45-67", preview: "Привет! Как дела?", date: "15 сент. 2025, 20:40"),
+        .init(number: "+7 901 234-56-78", preview: "Отправил файл 📎", date: "15 сент. 2025, 19:15")
     ]
+    
+    @State private var selectedNumber: String? = nil
+    @State private var showDialog = false
+    @State private var showingContacts = false
 
     var body: some View {
-        ZStack {
-            LinearGradient(
-                gradient: Gradient(colors: [Color.green.opacity(0.9), Color.black]),
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
-            .ignoresSafeArea()
-
+        MurMurScreen(title: "Сообщения", showAddButton: true, onAdd: {
+            showingContacts = true
+        }) {
             List {
-                ForEach(chats, id: \.id) { chat in
-                    NavigationLink(destination: ChatView(contact: chat.number)) {
+                ForEach(items) { item in
+                    Button {
+                        selectedNumber = item.number
+                        showDialog = true
+                    } label: {
                         HStack {
-                            VStack(alignment: .leading, spacing: 6) {
-                                Text(chat.number)
-                                    .font(.system(size: 18, weight: .bold))
+                            Image(systemName: "message.fill")
+                                .foregroundColor(.green)
+                                .font(.system(size: 18))
+                            
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(item.number)
+                                    .font(.headline)
                                     .foregroundColor(.white)
-
-                                Text(chat.last)
-                                    .font(.system(size: 15))
-                                    .foregroundColor(chat.unread ? .yellow : .white.opacity(0.7))
+                                Text(item.preview)
+                                    .font(.subheadline)
+                                    .foregroundColor(.gray)
+                                Text(item.date)
+                                    .font(.caption2)
+                                    .foregroundColor(.gray)
                             }
+                            
                             Spacer()
-                            if chat.unread {
-                                Circle()
-                                    .fill(Color.blue)
-                                    .frame(width: 10, height: 10)
-                            }
                         }
-                        .padding(.vertical, 6)
                     }
+                    .buttonStyle(.plain)
                     .listRowBackground(Color.clear)
-                    // 👇 свайп для удаления по-русски
-                    .swipeActions(edge: .trailing) {
+                    .swipeActions(edge: .trailing, allowsFullSwipe: true) {
                         Button(role: .destructive) {
-                            if let idx = chats.firstIndex(where: { $0.id == chat.id }) {
-                                chats.remove(at: idx)
+                            if let idx = items.firstIndex(of: item) {
+                                items.remove(at: idx)
                             }
                         } label: {
-                            Text("Удалить")
+                            Label("Удалить", systemImage: "trash")
                         }
                     }
                 }
+                
+                Text("Смахни влево, чтобы удалить")
+                    .font(.caption)
+                    .foregroundColor(.gray)
+                    .frame(maxWidth: .infinity, alignment: .center)
+                    .listRowBackground(Color.clear)
             }
-            .scrollContentBackground(.hidden)
+            .listStyle(.plain)
+            .background(Color.clear)
         }
-        .toolbar {
-            ToolbarItem(placement: .principal) {
-                Text("Сообщения")
-                    .font(.headline)
-                    .foregroundColor(.white)
+        .confirmationDialog("Выберите действие", isPresented: $showDialog, titleVisibility: .visible) {
+            if let number = selectedNumber {
+                Button("Позвонить 📞") {
+                    NotificationCenter.default.post(name: .startCallRequested, object: nil, userInfo: ["number": number])
+                }
+                Button("Написать 💬") {
+                    NotificationCenter.default.post(name: .composeMessageRequested, object: nil, userInfo: ["number": number])
+                }
             }
+            Button("Отмена", role: .cancel) {}
         }
-    }
-}
-
-#Preview {
-    NavigationStack {
-        MessagesView()
+        .fullScreenCover(isPresented: $showingContacts) {
+            ContactsPickerView(onSelect: { number in
+                NotificationCenter.default.post(name: .composeMessageRequested, object: nil, userInfo: ["number": number])
+                showingContacts = false
+            })
+        }
     }
 }

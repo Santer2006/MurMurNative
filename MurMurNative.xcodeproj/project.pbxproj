@@ -7,7 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		0D1A15EB2E661630006C9738 /* StatusIndicatorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D1A15EA2E661630006C9738 /* StatusIndicatorView.swift */; };
 		0D2AE4D72E68B0990089C761 /* DialerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D2AE4D62E68B0990089C761 /* DialerView.swift */; };
 		0D2AE4D92E68B11C0089C761 /* RecentsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D2AE4D82E68B11C0089C761 /* RecentsView.swift */; };
 		0D2AE4DB2E68B45A0089C761 /* CallHistoryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D2AE4DA2E68B45A0089C761 /* CallHistoryStore.swift */; };
@@ -18,6 +17,16 @@
 		0D3887582E659C690041D7CB /* MainMenuView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D3887572E659C690041D7CB /* MainMenuView.swift */; };
 		0D38875A2E65DEC60041D7CB /* SipSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D3887592E65DEC60041D7CB /* SipSettingsView.swift */; };
 		0D3AC40D2E69A12F0076D98D /* RecentCall.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D3AC40C2E69A12F0076D98D /* RecentCall.swift */; };
+		0D976B372E78906A0054B748 /* MurMurScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D976B362E78906A0054B748 /* MurMurScreen.swift */; };
+		0D976B392E7897700054B748 /* Notifications.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D976B382E7897700054B748 /* Notifications.swift */; };
+		0D976B3B2E78A9D30054B748 /* StatusIndicatorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D976B3A2E78A9D30054B748 /* StatusIndicatorView.swift */; };
+		0D976B3F2E79C53B0054B748 /* ContactsPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D976B3E2E79C53B0054B748 /* ContactsPickerView.swift */; };
+		0D976B412E79D22E0054B748 /* MessagesBus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D976B402E79D22E0054B748 /* MessagesBus.swift */; };
+		0D976B432E79D6630054B748 /* MessageComposeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D976B422E79D6630054B748 /* MessageComposeView.swift */; };
+		0D976B452E79DBB70054B748 /* Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D976B442E79DBB70054B748 /* Extensions.swift */; };
+		0D976B472E79DC290054B748 /* ComposingNumber.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D976B462E79DC290054B748 /* ComposingNumber.swift */; };
+		0D976B492E79F1040054B748 /* ContactActionHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D976B482E79F1040054B748 /* ContactActionHelper.swift */; };
+		0D976B4B2E7A02060054B748 /* NewContactView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D976B4A2E7A02060054B748 /* NewContactView.swift */; };
 		0DD67CB72E672898002935E1 /* CallScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DD67CB62E672898002935E1 /* CallScreen.swift */; };
 		0DD67CBD2E677789002935E1 /* MessagesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DD67CBC2E677789002935E1 /* MessagesView.swift */; };
 		0DD67CBF2E6777C1002935E1 /* ChatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DD67CBE2E6777C1002935E1 /* ChatView.swift */; };
@@ -42,7 +51,6 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		0D1A15EA2E661630006C9738 /* StatusIndicatorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusIndicatorView.swift; sourceTree = "<group>"; };
 		0D2AE4D62E68B0990089C761 /* DialerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DialerView.swift; sourceTree = "<group>"; };
 		0D2AE4D82E68B11C0089C761 /* RecentsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecentsView.swift; sourceTree = "<group>"; };
 		0D2AE4DA2E68B45A0089C761 /* CallHistoryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CallHistoryStore.swift; sourceTree = "<group>"; };
@@ -53,6 +61,16 @@
 		0D3887572E659C690041D7CB /* MainMenuView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainMenuView.swift; sourceTree = "<group>"; };
 		0D3887592E65DEC60041D7CB /* SipSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SipSettingsView.swift; sourceTree = "<group>"; };
 		0D3AC40C2E69A12F0076D98D /* RecentCall.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecentCall.swift; sourceTree = "<group>"; };
+		0D976B362E78906A0054B748 /* MurMurScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MurMurScreen.swift; sourceTree = "<group>"; };
+		0D976B382E7897700054B748 /* Notifications.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Notifications.swift; sourceTree = "<group>"; };
+		0D976B3A2E78A9D30054B748 /* StatusIndicatorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusIndicatorView.swift; sourceTree = "<group>"; };
+		0D976B3E2E79C53B0054B748 /* ContactsPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContactsPickerView.swift; sourceTree = "<group>"; };
+		0D976B402E79D22E0054B748 /* MessagesBus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessagesBus.swift; sourceTree = "<group>"; };
+		0D976B422E79D6630054B748 /* MessageComposeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageComposeView.swift; sourceTree = "<group>"; };
+		0D976B442E79DBB70054B748 /* Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Extensions.swift; sourceTree = "<group>"; };
+		0D976B462E79DC290054B748 /* ComposingNumber.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComposingNumber.swift; sourceTree = "<group>"; };
+		0D976B482E79F1040054B748 /* ContactActionHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContactActionHelper.swift; sourceTree = "<group>"; };
+		0D976B4A2E7A02060054B748 /* NewContactView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewContactView.swift; sourceTree = "<group>"; };
 		0D9FE7712E61E12D00D15A64 /* MurMurNative.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MurMurNative.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		0D9FE77E2E61E13000D15A64 /* MurMurNativeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MurMurNativeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		0D9FE7882E61E13000D15A64 /* MurMurNativeUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MurMurNativeUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -90,11 +108,20 @@
 		0D9FE7682E61E12D00D15A64 = {
 			isa = PBXGroup;
 			children = (
+				0D976B3A2E78A9D30054B748 /* StatusIndicatorView.swift */,
+				0D976B382E7897700054B748 /* Notifications.swift */,
 				0DD67CC02E686B41002935E1 /* ContactsView.swift */,
+				0D976B4A2E7A02060054B748 /* NewContactView.swift */,
 				0D3887572E659C690041D7CB /* MainMenuView.swift */,
+				0D976B442E79DBB70054B748 /* Extensions.swift */,
+				0D976B462E79DC290054B748 /* ComposingNumber.swift */,
+				0D976B402E79D22E0054B748 /* MessagesBus.swift */,
+				0D976B422E79D6630054B748 /* MessageComposeView.swift */,
 				0DD67CBC2E677789002935E1 /* MessagesView.swift */,
+				0D976B482E79F1040054B748 /* ContactActionHelper.swift */,
+				0D976B362E78906A0054B748 /* MurMurScreen.swift */,
 				0DD67CBE2E6777C1002935E1 /* ChatView.swift */,
-				0D1A15EA2E661630006C9738 /* StatusIndicatorView.swift */,
+				0D976B3E2E79C53B0054B748 /* ContactsPickerView.swift */,
 				0D3887532E64F3B70041D7CB /* Assets.xcassets */,
 				0D3887462E64D8780041D7CB /* App.swift */,
 				0D3887472E64D8780041D7CB /* ContentView.swift */,
@@ -249,16 +276,25 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				0D976B412E79D22E0054B748 /* MessagesBus.swift in Sources */,
+				0D976B3B2E78A9D30054B748 /* StatusIndicatorView.swift in Sources */,
+				0D976B432E79D6630054B748 /* MessageComposeView.swift in Sources */,
+				0D976B372E78906A0054B748 /* MurMurScreen.swift in Sources */,
+				0D976B492E79F1040054B748 /* ContactActionHelper.swift in Sources */,
+				0D976B3F2E79C53B0054B748 /* ContactsPickerView.swift in Sources */,
 				0DD67CBD2E677789002935E1 /* MessagesView.swift in Sources */,
 				0D2AE4D92E68B11C0089C761 /* RecentsView.swift in Sources */,
 				0D3887562E6587050041D7CB /* CallView.swift in Sources */,
 				0D38875A2E65DEC60041D7CB /* SipSettingsView.swift in Sources */,
 				0DD67CC12E686B41002935E1 /* ContactsView.swift in Sources */,
-				0D1A15EB2E661630006C9738 /* StatusIndicatorView.swift in Sources */,
 				0DD67CBF2E6777C1002935E1 /* ChatView.swift in Sources */,
+				0D976B392E7897700054B748 /* Notifications.swift in Sources */,
+				0D976B4B2E7A02060054B748 /* NewContactView.swift in Sources */,
 				0D2AE4D72E68B0990089C761 /* DialerView.swift in Sources */,
+				0D976B472E79DC290054B748 /* ComposingNumber.swift in Sources */,
 				0D3887482E64D8780041D7CB /* App.swift in Sources */,
 				0D3887582E659C690041D7CB /* MainMenuView.swift in Sources */,
+				0D976B452E79DBB70054B748 /* Extensions.swift in Sources */,
 				0D3AC40D2E69A12F0076D98D /* RecentCall.swift in Sources */,
 				0D3887492E64D8780041D7CB /* ContentView.swift in Sources */,
 				0D2AE4DB2E68B45A0089C761 /* CallHistoryStore.swift in Sources */,

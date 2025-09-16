@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		0D1A15EB2E661630006C9738 /* StatusIndicatorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D1A15EA2E661630006C9738 /* StatusIndicatorView.swift */; };
+		0D1A15EB2E661630006C9738 /* // // REMOVED // REMOVED StatusIndicatorView
 		0D3887482E64D8780041D7CB /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D3887462E64D8780041D7CB /* App.swift */; };
 		0D3887492E64D8780041D7CB /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D3887472E64D8780041D7CB /* ContentView.swift */; };
 		0D3887542E64F3B70041D7CB /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0D3887532E64F3B70041D7CB /* Assets.xcassets */; };
@@ -35,7 +35,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		0D1A15EA2E661630006C9738 /* StatusIndicatorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusIndicatorView.swift; sourceTree = "<group>"; };
+		0D1A15EA2E661630006C9738 /* // // REMOVED // REMOVED StatusIndicatorView
 		0D3887462E64D8780041D7CB /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
 		0D3887472E64D8780041D7CB /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		0D3887532E64F3B70041D7CB /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -78,7 +78,7 @@
 			children = (
 				0DD67CB42E671CC0002935E1 /* Placeholders.swift */,
 				0D3887572E659C690041D7CB /* MainMenuView.swift */,
-				0D1A15EA2E661630006C9738 /* StatusIndicatorView.swift */,
+				0D1A15EA2E661630006C9738 /* // // REMOVED // REMOVED StatusIndicatorView
 				0D3887532E64F3B70041D7CB /* Assets.xcassets */,
 				0D3887462E64D8780041D7CB /* App.swift */,
 				0D3887472E64D8780041D7CB /* ContentView.swift */,
@@ -230,7 +230,7 @@
 			files = (
 				0D3887562E6587050041D7CB /* CallView.swift in Sources */,
 				0D38875A2E65DEC60041D7CB /* SipSettingsView.swift in Sources */,
-				0D1A15EB2E661630006C9738 /* StatusIndicatorView.swift in Sources */,
+				0D1A15EB2E661630006C9738 /* // // REMOVED // REMOVED StatusIndicatorView
 				0D3887482E64D8780041D7CB /* App.swift in Sources */,
 				0DD67CB52E671CC0002935E1 /* Placeholders.swift in Sources */,
 				0D3887582E659C690041D7CB /* MainMenuView.swift in Sources */,
